@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Java TestNG Suite" verbose="1">
+    <listeners>
+        <!-- TestNG default report listeners are automatic; add custom listeners here if needed -->
+    </listeners>
+
+    <!-- Example: parameters for @Parameters annotation -->
+    <parameter name="a" value="5"/>
+    <parameter name="b" value="10"/>
+    <parameter name="expectedSum" value="15"/>
+
+    <test name="Hooks and Annotations">
+        <classes>
+            <class name="navaneeth.TestNGHooksExample"/>
+        </classes>
+    </test>
+
+    <test name="Priority Tests">
+        <classes>
+            <class name="navaneeth.TestNGPriorityExample"/>
+        </classes>
+    </test>
+
+    <test name="Parameterized and DataProvider">
+        <classes>
+            <class name="navaneeth.TestNGParameterizedExample"/>
+        </classes>
+    </test>
+
+    <test name="Assertions">
+        <classes>
+            <class name="navaneeth.TestNGAssertionsExample"/>
+        </classes>
+    </test>
+
+    <test name="Dependency Tests">
+        <classes>
+            <class name="navaneeth.TestNGDependencyExample"/>
+        </classes>
+    </test>
+</suite>
