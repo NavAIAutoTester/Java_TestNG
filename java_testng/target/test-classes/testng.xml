@@ -5,6 +5,14 @@
         <!-- TestNG default report listeners are automatic; add custom listeners here if needed -->
     </listeners>
 
+    <!-- Define groups so dependsOnGroups resolves (avoids "depends on nonexistent group" error) -->
+    <groups>
+        <run>
+            <include name="setup"/>
+            <include name="feature"/>
+        </run>
+    </groups>
+
     <!-- Example: parameters for @Parameters annotation -->
     <parameter name="a" value="5"/>
     <parameter name="b" value="10"/>

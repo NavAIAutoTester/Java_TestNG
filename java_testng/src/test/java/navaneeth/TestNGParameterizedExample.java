@@ -16,6 +16,7 @@ public class TestNGParameterizedExample {
     @Parameters({"a", "b", "expectedSum"})
     public void testAddWithXmlParams(@Optional("2") int a, @Optional("3") int b, @Optional("5") int expectedSum) {
         int result = new App().add(a, b);
+        System.out.println("Running test with data: " + a + " + " + b + " = " + expectedSum);
         assert result == expectedSum : "Expected " + expectedSum + " but got " + result;
     }
 
@@ -31,6 +32,7 @@ public class TestNGParameterizedExample {
 
     @Test(dataProvider = "addData")
     public void testAddWithDataProvider(int a, int b, int expectedSum) {
+        System.out.println("Running test with data: " + a + " + " + b + " = " + expectedSum);
         int result = new App().add(a, b);
         assert result == expectedSum : "Expected " + expectedSum + " but got " + result;
     }
@@ -47,6 +49,20 @@ public class TestNGParameterizedExample {
     @Test(dataProvider = "greetData")
     public void testGreetWithDataProvider(String name, String expected) {
         String result = new App().greet(name);
+        System.out.println("Running test with data: " + name + " = " + expected);
         assert result.equals(expected) : "Expected '" + expected + "' but got '" + result + "'";
+    }
+
+    @DataProvider(name = "browsers")
+    public static Object[][] browsersDataProvider() {
+        return new Object[][]{
+                {"chrome", "chrome1"},
+                {"firefox", "firefox1"},
+                {"edge", "edge1"}
+        };
+    }
+    @Test(dataProvider = "browsers")
+    public void testBrowser(String browser, String expected) {
+        System.out.println("Running test with data:  = " + expected);
     }
 }
